@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.p12
+*.pfx
+*.local.js
+project.private.config.json
+.DS_Store
+Thumbs.db
+coverage/

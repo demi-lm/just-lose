@@ -1,0 +1,21 @@
+<block wx:if="{{panel==='load'}}">
+  <view class="hero compact"><view class="art"></view><view class="overline">{{detail.spec.group}} / {{detail.spec.name}}</view><view class="big">{{detail.spec.move}}</view><view class="whiteNote">{{detail.weight}}</view></view>
+  <view class="section">{{detail.name}}</view>
+  <view class="meta">{{detail.note}}</view>
+  <view class="card prose">{{detail.spec.tip}}</view>
+  <view class="section">视频练法</view>
+  <view class="card">
+    <view wx:if="{{detail.spec.bv}}" class="line listRow" bindtap="copyLink" data-kind="video"><view class="grow"><view class="strong">{{detail.spec.video}}</view><view class="caption">哔哩哔哩 · {{detail.spec.bv}}</view></view><view class="link">复制视频</view></view>
+    <view class="line listRow"><text class="link" bindtap="copyLink" data-kind="bili">复制 B 站搜索链接</text><text class="link" data-kind="douyin" bindtap="copyLink">复制抖音搜索链接</text></view>
+    <view class="meta">粘贴到浏览器查看第三方内容。请结合现场器械说明。</view>
+  </view>
+  <block wx:if="{{detail.spec.weighted}}">
+    <view class="section">我的试重</view>
+    <view class="desc">上次 {{detail.prev}} · 建议{{detail.weight}}。先用最轻档试做，能稳定完成、仍有余力再记录。若最低档也吃力就换徒手。机器之间不可直接比较。</view>
+    <view class="label">本次实际使用重量 · kg</view><input class="field" data-field="kg" value="{{f.kg}}" bindinput="input" type="digit" maxlength="6" placeholder="哑铃按单只计算"/>
+    <view class="label">动作标准时的体感</view><view class="tags"><view wx:for="{{feels}}" wx:key="*this" bindtap="choose" data-field="feel" data-value="{{item}}" class="tag {{f.feel===item?'chosen':''}}">{{item}}</view></view>
+    <view class="meta">两次独立训练都轻松且增量不超过 5% 才建议加一档。吃力则降档。没有档位信息时只提示轻量试做。</view>
+    <view class="button" bindtap="save">保存本次试重</view>
+  </block>
+  <view class="button alt" bindtap="open" data-panel="item" data-id="{{detail.id}}">编辑器械与档位</view>
+</block>

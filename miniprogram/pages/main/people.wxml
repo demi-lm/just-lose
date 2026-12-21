@@ -1,0 +1,18 @@
+<view class="card">
+  <view class="line"><view class="title grow">{{person.name}}</view><view class="link" data-panel="person" data-id="{{person.id}}" bindtap="open">编辑档案</view></view>
+  <view class="stats"><view><view>{{person.height}}</view>身高 cm</view><view><view>{{person.weight}}</view>体重 kg</view><view><view>{{stats.bmi}}</view>BMI</view></view>
+  <view class="desc">{{stats.hint}} BMI 只用于筛查。</view>
+  <view class="line low"><text>{{person.level}} · {{stats.cautious?'保守模式':person.focus}} · 每周 {{person.days}} 天</text><text class="meta">{{person.minutes}} 分钟 / 次</text></view>
+</view>
+<view class="section">切换档案<view class="link" data-panel="person" bindtap="open">＋ 新建</view></view>
+<input wx:if="{{people.length>3}}" class="field" placeholder="查找昵称" value="{{queryPerson}}" data-field="queryPerson" bindinput="input"/>
+<view class="card">
+  <view wx:for="{{filteredPeople}}" wx:key="id" class="line listRow" data-type="people" data-id="{{item.id}}" bindtap="switchTo"><text class="grow">{{item.name}}{{item.demo?' · 示例':''}}</text><text class="link">{{item.active?'使用中':'切换 ›'}}</text></view>
+  <view wx:if="{{!filteredPeople.length}}" class="meta">没有匹配的档案</view>
+</view>
+<view class="section">近期体重</view>
+<view class="card">
+  <view wx:for="{{history}}" wx:key="date" class="line listRow"><text class="meta">{{item.date}}</text><text>{{item.kg}} kg</text></view>
+</view>
+<view class="card line" bindtap="open" data-panel="privacy"><text>隐私、使用说明与数据清除</text><text class="chev">›</text></view>
+<view class="caption center">仅保存在本机 · 同一微信用户可查看所有档案</view>

@@ -1,0 +1,20 @@
+<picker mode="date" value="{{foodDate}}" end="{{today}}" bindchange="dateChanged"><view class="datepick">{{foodDate===today?'今天 · ':''}}{{foodDate}}　⌄</view></picker>
+<view class="hero foodHero">
+  <view class="plate"></view>
+  <view class="overline">当日摄入估算</view>
+  <view class="cal">{{kcal}} <text>千卡</text></view>
+  <view class="whiteNote">已经记录 {{meals.length}} 项</view>
+</view>
+<view class="quick">
+  <view data-kind="food" bindtap="photo"><view class="ico camera"></view>拍照识别</view>
+  <view bindtap="scan"><view class="ico scan"></view>扫条形码</view>
+  <view data-panel="meal" bindtap="open"><view class="ico plus"></view>手动记录</view>
+</view>
+<view class="meta">{{online?'拍照难以估准油量与份量，请按实际情况校正。':'云识别未配置。可按标签录入，扫码后会优先匹配本人的历史记录。'}}</view>
+<view class="section">当日明细</view>
+<view wx:if="{{!meals.length}}" class="card empty">还没有饮食记录<view class="link" data-panel="meal" bindtap="open">＋ 记下第一餐</view></view>
+<view wx:for="{{meals}}" wx:key="id" class="card line" data-panel="meal" data-id="{{item.id}}" bindtap="open">
+  <view class="grow"><view class="strong">{{item.name}}</view><view class="caption">{{item.period}} · {{item.amount}}{{item.unit}} · {{item.source}}</view></view>
+  <text class="strong">{{item.kcal}} 千卡</text><text class="chev">›</text>
+</view>
+<view wx:if="{{scanned}}" class="meta">部分商品数据来自 Open Food Facts（ODbL），以包装为准。</view>

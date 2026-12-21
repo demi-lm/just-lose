@@ -1,0 +1,24 @@
+<block wx:if="{{panel==='heart'}}">
+  <view class="title">小米手环 9 · iPhone</view>
+  <view class="card">
+    <view class="line"><view class="row"><view class="ico pulse"></view><view class="title">{{bpm || '—'}} bpm</view></view><text class="meta">{{source}}</text></view>
+    <view class="desc">中等有氧参考 · {{stats.zone}} {{stats.cautious?'':'bpm'}}</view>
+    <view class="meta">按年龄估算，仅作趋势参考，不用于静息心率或医疗监测。胸痛、晕厥、异常气短请停止并立即求助急救。</view>
+    <view wx:if="{{reading}}" class="note">{{reading}}</view>
+  </view>
+  <view class="section">输入运动中的心率</view>
+  <view class="meta">看手环输入一个数字，或粘贴 iPhone 快捷指令生成的近 30 分钟记录。每行格式为“年-月-日 时:分,心率”，使用本地时间。</view>
+  <textarea class="field area" maxlength="14000" placeholder="例如 118" value="{{manual}}" data-field="manual" bindinput="input"/>
+  <view class="button" bindtap="applyHR">调整今天的计划</view>
+  <view class="caption">批量导入取最高值判断，只减量。心率回落不会自动恢复今天的强度。</view>
+  <view class="section">通过 Apple 健康导入</view>
+  <view class="card prose">在小米运动健康的第三方数据设置中启用“健康”，检查心率权限与最新时间。快捷指令查找最近运动时段的心率样本，逐条组合日期与每分钟心跳数，换行后复制，在上方粘贴。同步可能延迟，请勿当作实时读数。</view>
+  <view class="section">蓝牙直连 · 可选</view>
+  <view class="meta">仅限开放标准心率广播的设备。手环 9 暂未确认支持，普通蓝牙配对不等于心率广播。没有该选项请用上方输入。</view>
+  <view class="card">
+    <view class="strong">{{status}}</view>
+    <view wx:for="{{devices}}" wx:key="deviceId" class="line listRow" bindtap="connect" data-id="{{item.deviceId}}">{{item.name}}<text class="link">连接</text></view>
+    <view class="button alt" wx:if="{{!connected && !busy}}" bindtap="findBand">查找心率广播</view>
+    <view class="link center" wx:if="{{connected || busy || devices.length}}" bindtap="disconnect">停止并断开</view>
+  </view>
+</block>

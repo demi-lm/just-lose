@@ -1,0 +1,53 @@
+<view class="shell">
+  <view wx:if="{{broken}}" class="card">暂时无法读取本机档案。请重启微信后重试。</view>
+  <view wx:if="{{!ready && !broken}}" class="intro">
+    <view class="brand"><view class="brandmark"><view class="ico bolt"></view></view> JUST LOSE</view>
+    <view class="display">把训练安排好，<view>从这一周开始。</view></view>
+    <view class="sub">按你的时间、体能和场馆器械，排出一周训练。</view>
+    <view class="hero welcome">
+      <view class="art"></view>
+      <view class="overline">每周计划</view>
+      <view class="big">循序渐进</view>
+      <view class="whiteNote">力量训练 · 舒适有氧</view>
+      <view class="track"><view wx:for="{{weekdays}}" wx:key="*this" class="tick {{index===0 || index===2 || index===4?'lit':''}}">{{item}}</view></view>
+    </view>
+    <view class="button" bindtap="open" data-panel="person">创建我的档案 <text>→</text></view>
+    <view wx:if="{{!hasGyms}}" class="button alt" bindtap="demo">先用示例档案体验</view>
+    <view class="caption center">本机保存，适用于 20 岁及以上成年人</view>
+    <view class="link center" bindtap="open" data-panel="privacy">数据和使用说明</view>
+  </view>
+  <block wx:if="{{ready}}">
+    <view class="line top">
+      <view><view class="tiny">{{tab===0?weekTitle:today}}</view><view class="heading">{{tab===0?(shift?'训练计划':'本周训练'):tab===1?'饮食日记':tab===2?'我的场馆':'个人档案'}}</view></view>
+      <view class="person" data-tab="3" bindtap="tab"><view class="avatar"><view class="ico user"></view></view><text class="clip">{{person.name}}</text>⌄</view>
+    </view>
+    <view wx:if="{{person.demo}}" class="sample" data-panel="person" bindtap="open">正在体验示例档案 · 点此新建个人档案  ↗</view>
+    <block wx:if="{{tab===0}}"><include src="training.wxml"/></block>
+    <block wx:if="{{tab===1}}"><include src="food.wxml"/></block>
+    <block wx:if="{{tab===2}}"><include src="gym.wxml"/></block>
+    <block wx:if="{{tab===3}}"><include src="people.wxml"/></block>
+    <view class="nav">
+      <view wx:for="{{tabs}}" wx:key="*this" class="navItem {{tab===index?'current':''}}" bindtap="tab" data-tab="{{index}}">
+        <view class="ico {{icons[index]}}"></view>{{item}}
+      </view>
+    </view>
+  </block>
+  <view class="layer" wx:if="{{panel}}">
+    <view class="layerTop line"><view class="link" bindtap="close">‹ 返回</view><view class="strong">{{panel==='person'?'个人设置':panel==='item'?'器械设置':panel==='gym'?'场馆设置':panel==='meal'?'记录饮食':panel==='results'?'确认器械':panel==='load'?'器械详情':panel==='heart'?'运动心率':'使用说明'}}</view><view class="spacer"></view></view>
+    <scroll-view scroll-y="{{true}}" class="scroll" enhanced="{{true}}" show-scrollbar="{{false}}">
+      <view class="drawer">
+        <include src="forms.wxml"/>
+        <include src="detail.wxml"/>
+        <include src="heart.wxml"/>
+        <block wx:if="{{panel==='privacy'}}">
+          <view class="title">你的数据留在哪里</view>
+          <view class="card prose">身高、体重、训练偏好、负荷调整、饮食、场馆与试重只保存在本机微信缓存。清理缓存或更换设备可能丢失数据。同一微信账号在本机可切换所有档案，请仅记录本人或已同意的成年人的信息。</view>
+          <view class="card prose">蓝牙读数、粘贴的心率和附近设备名仅在当前会话使用，仅保留当日调整等级。照片和条码按次确认后发往微信云开发，照片由腾讯云 TokenHub 识别，商品码由 Open Food Facts 查询。云函数按用户标识的摘要统计调用次数，应用不主动保存原图。请避开人脸及敏感信息。</view>
+          <view class="card prose">本工具用于健身记录，估算会有误差。孕期、慢性病、伤病、心血管疾病、服用影响心率的药物或医生限制运动时，请先征求专业意见。出现胸痛、晕厥、明显气短应立即停止并求助急救。</view>
+          <view class="button alt" bindtap="privacy">微信隐私保护指引</view>
+          <view wx:if="{{hasGyms || ready}}" class="danger center" bindtap="erase">清空全部本机数据</view>
+        </block>
+      </view>
+    </scroll-view>
+  </view>
+</view>

@@ -1,0 +1,44 @@
+<view class="line">
+  <view class="row"><view class="arrow" data-delta="-1" bindtap="weekChange">‹</view><view class="link today" data-delta="0" bindtap="weekChange">回今天</view><view class="arrow" data-delta="1" bindtap="weekChange">›</view></view>
+  <view class="meta">{{completed}} / {{planned}} 次完成 · 共 {{minutes}} 分钟</view>
+</view>
+<view class="week">
+  <view wx:for="{{week}}" wx:key="date" bindtap="selectDay" data-i="{{index}}" class="date {{selected===index?'selected':''}} {{item.today?'istoday':''}}">
+    <view>{{item.label}}</view><view class="dayNo">{{item.number}}</view>
+    <view class="dot {{item.mins?'on':''}} {{item.done?'done':''}}"></view>
+  </view>
+</view>
+<view class="hero">
+  <view class="art"></view>
+  <view class="overline">{{day.today?'今天':'周'+day.label}}　/　{{stats.cautious?'保守':person.focus}} · {{person.level}}</view>
+  <view class="big">{{day.title}}</view>
+  <view class="whiteNote">{{day.mins?day.mins+' 分钟':'充分休息'}} {{day.done?' · 已完成':''}}</view>
+  <view class="place" data-tab="2" bindtap="tab"><view class="ico pin"></view><text class="clip">{{day.gymName || (gym?gym.name:'徒手训练')}}</text> ›</view>
+</view>
+<view class="card heartBox" bindtap="open" data-panel="heart">
+  <view class="line">
+    <view class="row"><view class="tile rose"><view class="ico pulse"></view></view>
+      <view><view class="strong">运动心率　{{bpm || '—'}} <text class="meta">bpm</text></view><view class="caption">{{source || (connected?'已连接 · 等待读数':'手环 9 · 输入或导入')}}</view></view>
+    </view>
+    <view class="link">调整 ›</view>
+  </view>
+  <view wx:if="{{reading || limit}}" class="note {{limit===2?'alert':''}}">{{limit===2?'先暂停训练并休息复测。若胸痛、晕厥或异常气短，请立即求助急救。':reading || '今日已减量，按体感休息。'}}</view>
+</view>
+<view class="section"><text>{{day.today?'今天':'周'+day.label}}的安排</text><text class="link" data-panel="person" data-id="{{person.id}}" bindtap="open">调计划</text></view>
+<view class="card">
+  <view class="desc">{{day.reason}}</view>
+  <view class="exercise" wx:for="{{day.moves}}" wx:key="index" bindtap="detail" data-id="{{item.id}}" data-index="{{index}}">
+    <view class="order">0{{index+1}}</view>
+    <view class="grow"><view class="strong">{{item.move}}</view><view class="caption">{{item.desc}}</view><view wx:if="{{item.device}}" class="micro">{{item.device}}</view></view>
+    <text wx:if="{{item.tip}}" class="chev">›</text>
+  </view>
+  <view wx:if="{{day.mins && !day.done}}" class="caption foot">组间充分休息，动作不稳或疼痛就停。点动作看要领。</view>
+</view>
+<block wx:if="{{day.mins && !day.future}}">
+  <view wx:if="{{!day.done}}" class="row actions"><view class="button grow" bindtap="toggleLog">完成打卡</view><view class="button alt" data-feel="hard" bindtap="toggleLog">完成但吃力</view></view>
+  <view wx:if="{{day.done}}" class="button alt" bindtap="toggleLog">撤销打卡</view>
+</block>
+<view class="section">整周一览</view>
+<view class="card">
+  <view wx:for="{{week}}" wx:key="date" class="line listRow" data-i="{{index}}" bindtap="selectDay"><text class="meta">周{{item.label}}</text><text class="grow strong">{{item.title}}</text><text class="caption">{{item.done?'已打卡':item.mins?item.mins+' 分钟':'休息'}}</text></view>
+</view>

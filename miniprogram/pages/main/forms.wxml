@@ -1,0 +1,70 @@
+<block wx:if="{{panel==='person'}}">
+  <view class="title">{{f.id?'编辑':'新建'}}个人档案</view>
+  <view class="meta">使用化名即可。信息保存在当前设备，仅为本人或已同意的成年人建档。</view>
+  <view class="label">昵称</view><input class="field" data-field="name" value="{{f.name}}" bindinput="input" type="text" maxlength="12" placeholder="例如 小满"/>
+  <view class="row fields">
+    <view class="grow"><view class="label">年龄 · 岁</view><input class="field" data-field="age" value="{{f.age}}" bindinput="input" type="number" maxlength="2" placeholder="20–99"/></view>
+    <view class="grow"><view class="label">身高 · cm</view><input class="field" data-field="height" value="{{f.height}}" bindinput="input" type="digit" maxlength="5" placeholder="如 170"/></view>
+    <view class="grow"><view class="label">体重 · kg</view><input class="field" data-field="weight" value="{{f.weight}}" bindinput="input" type="digit" maxlength="6" placeholder="如 65.5"/></view>
+  </view>
+  <view class="label">训练目标</view><view class="tags"><view wx:for="{{focuses}}" wx:key="*this" bindtap="choose" data-field="focus" data-value="{{item}}" class="tag {{f.focus===item?'chosen':''}}">{{item}}</view></view>
+  <view class="label">训练经验</view><view class="tags"><view wx:for="{{levels}}" wx:key="*this" bindtap="choose" data-field="level" data-value="{{item}}" class="tag {{f.level===item?'chosen':''}}">{{item}}</view></view>
+  <view class="label">训练日 · 选 1 到 6 天</view>
+  <view class="week">
+    <view wx:for="{{weekdays}}" wx:key="*this" class="date small {{f.days[index]?'selected':''}}" bindtap="choose" data-field="days" data-value="{{index}}">{{item}}</view>
+  </view>
+  <view class="label">每次时长上限 · 入门最多 40 分钟</view><view class="tags"><view wx:for="{{durations}}" wx:key="*this" bindtap="choose" data-field="minutes" data-value="{{item}}" class="tag {{f.minutes===item?'chosen':''}}">{{item}} 分</view></view>
+  <view class="line checkline" bindtap="choose" data-field="caution"><text>我需要保守训练，停用自动心率区间</text><text class="check {{f.caution?'checked':''}}">{{f.caution?'✓':''}}</text></view>
+  <view class="meta">孕期、伤病、心脏疾病或用药影响心率时请先咨询专业人员。体重偏低或超过 70 岁自动使用保守模式。</view>
+  <view class="link" bindtap="privacy">查看微信隐私保护指引</view>
+  <view class="button" bindtap="save">同意本机保存并生成计划</view>
+  <view wx:if="{{f.id}}" class="danger center" data-id="{{f.id}}" bindtap="remove" data-type="people">删除个人档案</view>
+</block>
+<block wx:if="{{panel==='gym'}}">
+  <view class="title">{{f.id?'编辑':'新建'}}健身房</view>
+  <view class="label">场馆名称</view><input class="field" data-field="name" value="{{f.name}}" bindinput="input" type="text" maxlength="18" placeholder="如 城西店"/>
+  <view class="button" bindtap="save">保存场馆</view>
+  <view wx:if="{{f.id}}" class="danger center" data-id="{{f.id}}" bindtap="remove" data-type="gyms">删除场馆</view>
+</block>
+<block wx:if="{{panel==='item'}}">
+  <view class="title">{{f.id?'编辑器械':'添加器械'}}</view>
+  <view class="label">选择类型</view>
+  <view class="tags tight">
+    <view wx:for="{{catalog}}" wx:key="key" class="tag {{f.key===item.key?'chosen':''}}" data-field="key" data-value="{{item.key}}" bindtap="choose">{{item.name}}</view>
+  </view>
+  <view class="label">器械名称</view><input class="field" data-field="name" value="{{f.name}}" bindinput="input" type="text" maxlength="24" placeholder="同类器械可以加编号"/>
+  <view class="label">位置或调节备注</view><input class="field" data-field="note" value="{{f.note}}" bindinput="input" type="text" maxlength="80" placeholder="如 二层靠窗，座椅第 4 档"/>
+  <block wx:if="{{itemSpec.weighted}}">
+    <view class="row fields"><view class="grow"><view class="label">最低可用重量 · kg</view><input class="field" data-field="min" value="{{f.min}}" bindinput="input" type="digit" maxlength="6" placeholder="不确定可留空"/></view>
+    <view class="grow"><view class="label">每档增量 · kg</view><input class="field" data-field="step" value="{{f.step}}" bindinput="input" type="digit" maxlength="6" placeholder="不确定可留空"/></view></view>
+    <view class="meta">按机器铭牌填写，哑铃按单只。换类型将清除该器械原试重。</view>
+  </block>
+  <view wx:if="{{f.key!=='other'}}" class="line checkline" data-field="enabled" bindtap="choose">纳入训练计划<view class="check {{f.enabled?'checked':''}}">{{f.enabled?'✓':''}}</view></view>
+  <view wx:else class="meta">这台器械仅存档，不自动安排动作。</view>
+  <view class="button" bindtap="save">保存器械</view>
+  <view wx:if="{{f.id}}" class="danger center" data-id="{{f.id}}" bindtap="remove" data-type="items">删除器械</view>
+</block>
+<block wx:if="{{panel==='results'}}">
+  <view class="title">核对照片里的器械</view>
+  <view class="meta">取消误识别项目。已存在的类型默认不勾选，勾选可新增一台。保存后请补录重量档位。</view>
+  <view wx:for="{{results}}" wx:key="key" class="line checkline" bindtap="check" data-i="{{index}}">{{item.name}}<view class="check {{item.checked?'checked':''}}">{{item.checked?'✓':''}}</view></view>
+  <view bindtap="accept" class="button">添加所选器械</view>
+</block>
+<block wx:if="{{panel==='meal'}}">
+  <view class="title">{{foodDate}} · {{f.source}}</view>
+  <view wx:if="{{f.barcode}}" class="desc">商品码 {{f.barcode}} · 数据可能不全，请按包装营养表核对单位和数值。</view>
+  <view wx:if="{{f.source==='照片估算'}}" class="desc">请校正识别结果和可食份量。油、酱汁和烹调方式会造成偏差。还有 {{pending.length}} 项待确认。</view>
+  <view class="label">食物名称</view><input class="field" data-field="name" value="{{f.name}}" bindinput="input" type="text" maxlength="40" placeholder="请输入菜名或商品名"/>
+  <view class="label">餐次</view><view class="tags"><view wx:for="{{periods}}" wx:key="*this" bindtap="choose" data-field="period" data-value="{{item}}" class="tag {{f.period===item?'chosen':''}}">{{item}}</view></view>
+  <view class="label">份量单位</view><view class="tags"><view wx:for="{{units}}" wx:key="*this" bindtap="choose" data-field="unit" data-value="{{item}}" class="tag {{f.unit===item?'chosen':''}}">{{item}}</view></view>
+  <view class="label">包装标注单位</view><view class="tags"><view wx:for="{{scales}}" wx:key="*this" bindtap="choose" data-field="scale" data-value="{{item}}" class="tag {{f.scale===item?'chosen':''}}">{{item}}</view></view>
+  <view class="row fields">
+    <view class="grow"><view class="label">每 100{{f.unit}} · {{f.scale}}</view><input class="field" data-field="energy" value="{{f.energy}}" bindinput="input" type="digit" maxlength="8" placeholder="按标签填写"/></view>
+    <view class="grow"><view class="label">实际吃了 · {{f.unit}}</view><input class="field" data-field="amount" value="{{f.amount}}" bindinput="input" type="digit" maxlength="8" placeholder="本次食用量"/></view>
+  </view>
+  <view class="desc">本次约 {{preview}} 千卡 · 1 千卡 = 4.184 千焦</view>
+  <view wx:if="{{f.source==='Open Food Facts'}}" class="meta">商品数据来自 Open Food Facts · ODbL</view>
+  <view class="button" bindtap="save">{{pending.length?'保存这一项并继续':'确认记录'}}</view>
+  <view wx:if="{{pending.length}}" class="link center" bindtap="skip">跳过本项</view>
+  <view wx:if="{{f.id}}" class="danger center" data-id="{{f.id}}" bindtap="remove" data-type="meal">删除记录</view>
+</block>

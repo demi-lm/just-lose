@@ -1,0 +1,24 @@
+<view class="line section">健身房档案<view class="link" data-panel="gym" bindtap="open">＋ 新建</view></view>
+<input wx:if="{{gyms.length>3}}" class="field" placeholder="查找健身房" data-field="queryGym" bindinput="input" value="{{queryGym}}"/>
+<view class="tags">
+  <view wx:for="{{filteredGyms}}" wx:key="id" class="tag {{item.active?'chosen':''}}" data-id="{{item.id}}" data-type="gyms" bindtap="switchTo">{{item.name}} · {{item.count}}</view>
+</view>
+<view wx:if="{{!gym}}" class="card empty">先新建一个健身房，未添加器械时会安排徒手训练。</view>
+<block wx:if="{{gym}}">
+  <view class="card">
+    <view class="line"><view class="title grow">{{gym.name}}</view><view class="link" data-panel="gym" data-id="{{gym.id}}" bindtap="open">编辑</view></view>
+    <view class="meta">共 {{items.length}} 台器械 · 修改后自动更新未打卡计划</view>
+    <view class="row actions"><view class="button grow" data-kind="gym" bindtap="photo"><view class="ico camera"></view>拍照识别</view><view class="button alt" data-panel="item" bindtap="open">＋ 手动添加</view></view>
+    <view wx:if="{{!online}}" class="caption">云识别未配置，先从器械库选择。</view>
+  </view>
+  <input class="field search" placeholder="搜索器械、肌群或位置备注" value="{{search}}" data-field="search" bindinput="input"/>
+  <view wx:if="{{!filtered.length}}" class="card empty">{{items.length?'没有匹配的器械':'还没有添加器械'}}</view>
+  <view wx:for="{{filtered}}" wx:key="id" class="card">
+    <view class="line" data-id="{{item.id}}" bindtap="detail">
+      <view class="tile"><view class="ico {{item.spec.group==='有氧'?'pulse':'bar'}}"></view></view>
+      <view class="grow"><view class="strong">{{item.name}}</view><view class="caption">{{item.spec.group}} · {{item.enabled?item.weight:'不排课'}}</view></view>
+      <text class="chev">›</text>
+    </view>
+    <view class="line low"><view class="meta grow">{{item.note || item.spec.move}}</view><text class="link" bindtap="open" data-panel="item" data-id="{{item.id}}">编辑</text><text class="link" data-id="{{item.id}}" bindtap="detail">看练法</text></view>
+  </view>
+</block>

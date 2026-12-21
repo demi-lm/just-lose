@@ -1,0 +1,12 @@
+{
+  "pages": ["pages/main/index"],
+  "window": {
+    "navigationBarTitleText": "轻练周记",
+    "navigationBarBackgroundColor": "#F4F6FA",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F4F6FA"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "__usePrivacyCheck__": true
+}
